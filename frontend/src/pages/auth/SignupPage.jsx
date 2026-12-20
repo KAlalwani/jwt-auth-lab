@@ -1,41 +1,39 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
-import { signUp } from "../services/authService";
+import { useState } from "react"
+import { useNavigate } from "react-router"
+import { signUp } from "../../services/authService"
 
 function Signup() {
-  const navigate = useNavigate();
-  const [error, setError] = useState("");
+  const navigate = useNavigate()
+  const [error, setError] = useState("")
   const [formData, setFormData] = useState({
     username: "",
     password: "",
     passwordConf: "",
-  });
-  const [ submitting, setSubmitting ] = useState(false)
+  })
+  const [submitting, setSubmitting] = useState(false)
 
-  const { username, password, passwordConf } = formData;
+  const { username, password, passwordConf } = formData
 
-  function handleChange(event){
-    setError("");
-    setFormData({ ...formData, [event.target.name]: event.target.value });
-
+  function handleChange(event) {
+    setError("")
+    setFormData({ ...formData, [event.target.name]: event.target.value })
   }
 
-
-  async function handleSubmit(event){
-    event.preventDefault();
+  async function handleSubmit(event) {
+    event.preventDefault()
     try {
       setSubmitting(true)
-      await signUp(formData);
-      navigate('/sign-in')
+      await signUp(formData)
+      navigate("/sign-in")
     } catch (err) {
-      setError(err.response.data.message);
+      setError(err.response.data.message)
       setSubmitting(false)
     }
   }
 
-  function isFormInvalid(){
-    return !(username && password && password === passwordConf);
-  };
+  function isFormInvalid() {
+    return !(username && password && password === passwordConf)
+  }
 
   return (
     <main>
@@ -76,11 +74,13 @@ function Signup() {
           />
         </div>
         <div>
-          <button disabled={isFormInvalid() || submitting}>{submitting ? 'Signing up...' : 'Sign Up'}</button>
+          <button disabled={isFormInvalid() || submitting}>
+            {submitting ? "Signing up..." : "Sign Up"}
+          </button>
           <button onClick={() => navigate("/")}>Cancel</button>
         </div>
       </form>
     </main>
-  );
+  )
 }
-export default Signup;
+export default Signup
